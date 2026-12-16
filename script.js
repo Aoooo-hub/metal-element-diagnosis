@@ -1,0 +1,304 @@
+const questions = [
+  {
+    section: "結晶構造解析",
+    subtitle: "〜あなたの結晶構造を解析します〜",
+    text: "はじめての取り組みに対してあなたは？",
+    choices: [
+      "とりあえず動き、やりながら考える",
+      "大まかに自分の方法を決め、試してみる",
+      "情報を集め、計画を立ててから動く"
+    ]
+  },
+  {
+    section: "結晶構造解析",
+    subtitle: "〜あなたの結晶構造を解析します〜",
+    text: "質問①のやり方でうまくいかなくなった時は？",
+    choices: [
+      "状況に合わせてやり方を大きく変える",
+      "基本方針は残して必要な部分は調整",
+      "改善点を考え、できるだけ自分のやり方を維持する"
+    ]
+  },
+  {
+    section: "磁化測定",
+    subtitle: "〜外部磁場に対する応答を測定します〜",
+    text: "あなたは周囲の人や環境から影響を？",
+    choices: ["受けやすい", "ほどほどに受ける", "あまり受けない"]
+  },
+  {
+    section: "磁化測定",
+    subtitle: "〜外部磁場に対する応答を測定します〜",
+    text: "かなり嫌なことがあった後は？",
+    choices: [
+      "割とすぐに立ち直る",
+      "しばらく落ち込むが時間と共に薄れる",
+      "なかなか立ち直れず、その後の人生に影響する"
+    ]
+  },
+  {
+    section: "合金形成解析",
+    subtitle: "〜他の元素と合金を形成しやすいかどうかを解析します〜",
+    text: "初対面の人と話すのは？",
+    choices: ["得意、むしろ歓迎", "得意ではないが話せる", "苦手、できれば避けたい"]
+  },
+  {
+    section: "合金形成解析",
+    subtitle: "〜他の元素と合金を形成しやすいかどうかを解析します〜",
+    text: "グループを作るなら？",
+    choices: ["誰とでも協力できる", "気の合う人とだけ組みたい", "そもそも1人の方が楽"]
+  },
+  {
+    section: "相分析",
+    subtitle: "〜温度や圧力などの環境の変化に対して相変態がどう起こるのかを調べます〜",
+    text: "新しい環境には？",
+    choices: ["すぐ慣れる", "少し時間かかる", "慣れるまで苦労する"]
+  },
+  {
+    section: "相分析",
+    subtitle: "〜温度や圧力などの環境の変化に対して相変態がどう起こるのかを調べます〜",
+    text: "急な予定変更は？",
+    choices: ["むしろ楽しめる", "驚きはするがなんとか対応できる", "あまり好きではない、やめて欲しい"]
+  },
+  {
+    section: "耐熱解析",
+    subtitle: "〜あなたの融点を調べます〜",
+    text: "あなたの勉強スタイルは？",
+    choices: ["長時間集中", "短時間やって少し休む", "集中力続かない"]
+  },
+  {
+    section: "機械特性調査",
+    subtitle: "〜外部からの負荷に対する応答を調べます〜",
+    text: "何かに挑戦しているとき、困難にぶつかると？",
+    choices: ["最後まで諦めずに続ける", "一旦保留し、続けるべきか考える", "諦めて別のことに切り替える"]
+  }
+];
+
+const normalProfiles = {
+  Fe: ["AB", "AA,AB", "AA", "AA,AB,BA", "B", "B"],
+  Al: ["AC", "BA", "AB,BA", "BC,CB", "B,C", "B,C"],
+  Cu: ["AC", "C?", "AA", "CC,BC", "B,C", "B"],
+  Ti: ["BA,CA,BB", "BA", "AA", "AA,AB,BA", "A,B", "A"],
+  Ni: ["AC", "AA", "AA", "BC,CB", "A,B", "A,B"],
+  Cr: ["BC,BB", "BB,BC", "AB,BA", "BC,CB", "A,B", "A,B"],
+  Mn: ["BA", "A?,B?", "AB,BA", "AA", "B,C", "B,C"],
+  In: ["AB", "BC", "BC,CB", "BC,CB", "C", "C"],
+  Ag: ["AC", "CB", "BC,CB", "CC,BC", "B,C", "A,B"],
+  Au: ["AC", "CA", "BC,CB", "CC,BC", "B,C", "B,C"],
+  W: ["BC,BB", "BA", "AB,BA", "CC,BC", "A", "A"],
+  Si: ["AC,AB", "CC", "AB,BA", "BB", "A,B", "A,B,C"],
+  Zn: ["AA", "CA", "AB,BA", "BB", "B,C", "B,C"],
+  Co: ["CA,AA", "AC,AB", "AA", "AB,BA", "A,B", "A,B"],
+  Ga: ["CA", "B?", "BC,CB", "AB,BA", "C", "C"],
+  Pt: ["AC", "BA", "AB,BA", "CC,BC", "A,B", "A,B"]
+};
+
+const rareProfiles = {
+  Nd: ["CB", "AC", "CC", "CC", "B", "C"],
+  Sm: ["CB", "AB", "CC", "CB", "B", "C"],
+  Eu: ["BC", "AB", "AC", "AC", "C", "C"],
+  Gd: ["CA", "AA", "CC", "AC", "A", "C"],
+  Tb: ["CB", "AA", "CC", "AA", "A", "A"],
+  Dy: ["CB", "AA", "CC", "CC", "A", "A"],
+  Ho: ["CC", "AA", "CA", "CA", "B", "B"],
+  Yb: ["AA", "CC", "AC", "CA", "C", "C"]
+};
+
+const rareNames = {
+  Nd: "Neodymium", Sm: "Samarium", Eu: "Europium", Gd: "Gadolinium",
+  Tb: "Terbium", Dy: "Dysprosium", Ho: "Holmium", Yb: "Ytterbium"
+};
+
+const normalOrder = Object.keys(normalProfiles);
+const rareOrder = Object.keys(rareProfiles);
+const resultImages = Object.fromEntries(normalOrder.map(e => [e, `images/${e}.jpeg`]));
+
+function expandCell(cell) {
+  const out = [];
+  cell.split(",").map(x => x.trim()).filter(Boolean).forEach(part => {
+    let arr = [""];
+    for (const ch of part) {
+      if (ch === "?") arr = arr.flatMap(prefix => ["A","B","C"].map(x => prefix + x));
+      else arr = arr.map(prefix => prefix + ch);
+    }
+    out.push(...arr);
+  });
+  return [...new Set(out)];
+}
+
+function cartesian(arrays) {
+  return arrays.reduce((acc, cur) => acc.flatMap(a => cur.map(c => [...a, c])), [[]]);
+}
+
+function buildPatterns(profile) {
+  return cartesian(profile.map(expandCell)).map(parts => parts.join(""));
+}
+
+const normalPatterns = Object.fromEntries(normalOrder.map(e => [e, buildPatterns(normalProfiles[e])]));
+const rarePatterns = Object.fromEntries(rareOrder.map(e => [e, buildPatterns(rareProfiles[e])]));
+
+function similarity(answer, pattern) {
+  let score = 0;
+  for (let i = 0; i < 10; i++) if (answer[i] === pattern[i]) score++;
+  return score;
+}
+
+function rankGroup(answer, order, patterns) {
+  const scored = order.map(element => ({
+    element,
+    score: Math.max(...patterns[element].map(p => similarity(answer, p)))
+  }));
+  const max = Math.max(...scored.map(x => x.score));
+  return { max, winners: scored.filter(x => x.score === max).map(x => x.element), scored };
+}
+
+let current = 0;
+let answers = Array(10).fill(null);
+
+const screens = [...document.querySelectorAll(".screen")];
+const startScreen = document.getElementById("startScreen");
+const quizScreen = document.getElementById("quizScreen");
+const analysisScreen = document.getElementById("analysisScreen");
+const resultScreen = document.getElementById("resultScreen");
+const sectionName = document.getElementById("sectionName");
+const sectionSubtitle = document.getElementById("sectionSubtitle");
+const questionText = document.getElementById("questionText");
+const questionNumber = document.getElementById("questionNumber");
+const questionCount = document.getElementById("questionCount");
+const progressBar = document.getElementById("progressBar");
+const choices = document.getElementById("choices");
+const backBtn = document.getElementById("backBtn");
+
+function showScreen(target) {
+  screens.forEach(s => s.classList.toggle("active", s === target));
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  sectionName.textContent = q.section;
+  document.getElementById("equipmentName").textContent = ["SmartLab / XRD","SmartLab / XRD","MPMS / MAGNETOMETRY","MPMS / MAGNETOMETRY","SEM-EDS / MICROANALYSIS","SEM-EDS / MICROANALYSIS","SmartLab / XRD","SmartLab / XRD","THERMAL PROPERTIES","MECHANICAL PROPERTIES"][current];
+  sectionSubtitle.textContent = q.subtitle;
+  questionNumber.textContent = `Q${current + 1}`;
+  questionText.textContent = q.text;
+  questionCount.textContent = `${current + 1} / 10`;
+  progressBar.style.width = `${(current + 1) * 10}%`;
+  backBtn.style.visibility = current === 0 ? "hidden" : "visible";
+  choices.innerHTML = "";
+  q.choices.forEach((label, i) => {
+    const key = ["A", "B", "C"][i];
+    const btn = document.createElement("button");
+    btn.className = "choice-btn" + (answers[current] === key ? " selected" : "");
+    btn.innerHTML = `<span class="choice-key">${key}</span><span>${label}</span>`;
+    btn.addEventListener("click", () => selectAnswer(key));
+    choices.appendChild(btn);
+  });
+}
+
+function selectAnswer(key) {
+  answers[current] = key;
+  if (current < 9) {
+    current++;
+    renderQuestion();
+  } else {
+    beginAnalysis();
+  }
+}
+
+function beginAnalysis() {
+  const answer = answers.join("");
+  const normal = rankGroup(answer, normalOrder, normalPatterns);
+  const rare = rankGroup(answer, rareOrder, rarePatterns);
+  const isRare = normal.max <= 5;
+  const chosenGroup = isRare ? rare : normal;
+  const element = chosenGroup.winners[0];
+  const result = { answer, normal, rare, isRare, element, score: chosenGroup.max };
+
+  showScreen(analysisScreen);
+  const labels = [
+    "結晶構造を解析しています",
+    "磁化応答を測定しています",
+    "合金形成能を解析しています",
+    "相安定性を解析しています",
+    "耐熱・機械特性を照合しています",
+    isRare ? "希土類領域を追加解析しています" : "元素データベースと照合しています"
+  ];
+  let step = 0;
+  const labelEl = document.getElementById("analysisLabel");
+  const bar = document.getElementById("analysisProgress");
+  labelEl.textContent = labels[0];
+  bar.style.width = "8%";
+  const timer = setInterval(() => {
+    step++;
+    if (step >= labels.length) {
+      clearInterval(timer);
+      setTimeout(() => showResult(result), 350);
+      return;
+    }
+    labelEl.textContent = labels[step];
+    bar.style.width = `${Math.round(((step + 1) / labels.length) * 100)}%`;
+  }, 420);
+}
+
+const japaneseNames = {Fe:"鉄",Al:"アルミニウム",Cu:"銅",Ti:"チタン",Ni:"ニッケル",Cr:"クロム",Mn:"マンガン",In:"インジウム",Ag:"銀",Au:"金",W:"タングステン",Si:"ケイ素",Zn:"亜鉛",Co:"コバルト",Ga:"ガリウム",Pt:"白金",Nd:"ネオジム",Sm:"サマリウム",Eu:"ユウロピウム",Gd:"ガドリニウム",Tb:"テルビウム",Dy:"ジスプロシウム",Ho:"ホルミウム",Yb:"イッテルビウム"};
+function showResult(result) {
+  const group = result.isRare ? result.rare : result.normal;
+  const winners = group.winners;
+  const multi = winners.length > 1;
+  showScreen(resultScreen);
+  document.getElementById("resultElement").textContent = winners.join("–");
+  document.getElementById("resultTitle").textContent = `あなたは${winners.map(e=>japaneseNames[e]).join("・")}型！`;
+  document.getElementById("resultClass").textContent = (result.isRare ? "希土類・" : "") + (multi ? "複合元素型" : "単一元素型");
+  document.getElementById("resultScore").textContent = `${group.max*10}%（${group.max}/10）`;
+  document.getElementById("resultHint").textContent = multi ? "最高一致度の元素が複数検出されました。元素を選択して詳細を確認できます。" : "最も近い元素が検出されました。";
+  document.getElementById("doctorComment").textContent = multi ? "どうやら君は複数の元素の特性を兼ね備えているようじゃ！" : result.isRare ? "希土類領域まで解析した結果、この元素が見つかったぞ！" : "解析完了じゃ！ 君に近い元素の特徴を見てみよう。";
+  document.getElementById("rareBadge").classList.toggle("hidden", !result.isRare);
+  const tabs = document.getElementById("elementTabs");
+  tabs.replaceChildren();
+  function select(element) {
+    for(const btn of tabs.children) btn.setAttribute("aria-pressed", String(btn.dataset.element === element));
+    const image = document.getElementById("resultImage");
+    const rare = document.getElementById("rarePlaceholder");
+    image.onerror = () => { image.classList.add("hidden"); rare.classList.remove("hidden"); };
+    document.getElementById("rareSymbol").textContent = element;
+    document.getElementById("rareName").textContent = rareNames[element] || japaneseNames[element];
+    image.alt = `${element}タイプの診断結果`;
+    rare.classList.add("hidden"); image.classList.remove("hidden");
+    image.src = resultImages[element] || `images/${element}.jpeg`;
+  }
+  for(const element of winners) {
+    const btn = document.createElement("button"); btn.type="button"; btn.dataset.element=element;
+    btn.innerHTML=`<strong>${element}</strong><span>${japaneseNames[element]}</span><small>${group.max*10}%</small>`;
+    btn.addEventListener("click",()=>select(element)); tabs.appendChild(btn);
+  }
+  select(winners[0]);
+  const sorted = [...group.scored].sort((a,b)=>b.score-a.score);
+  const cutoff = sorted[Math.min(2,sorted.length-1)].score;
+  const rows = document.getElementById("rankingRows"); rows.replaceChildren();
+  document.getElementById("rankingNote").textContent = (result.isRare ? "希土類8元素内" : "基本16元素内") + "の順位（3位と同率の元素も表示）";
+  for(const item of sorted.filter(x=>x.score>=cutoff)) {
+    const rank=1+sorted.filter(x=>x.score>item.score).length;
+    const row=document.createElement("div"); row.className="rank-row";
+    row.innerHTML=`<span>${rank}位</span><b>${item.element} <small>${japaneseNames[item.element]}</small></b><strong>${item.score*10}%</strong><div class="rank-track"><i style="width:${item.score*10}%"></i></div>`;
+    rows.appendChild(row);
+  }
+}
+
+document.getElementById("startBtn").addEventListener("click", () => {
+  current = 0;
+  answers = Array(10).fill(null);
+  renderQuestion();
+  showScreen(quizScreen);
+});
+
+backBtn.addEventListener("click", () => {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+});
+
+document.getElementById("restartBtn").addEventListener("click", () => {
+  current = 0;
+  answers = Array(10).fill(null);
+  showScreen(startScreen);
+});

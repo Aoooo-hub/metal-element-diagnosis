@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f1f3f4" />
+  <title>金属元素タイプ診断</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell"><div class="lab-watermark" aria-hidden="true"><svg viewBox="0 0 100 64"><rect x="34" y="4" width="32" height="55" rx="6"/><path d="M40 12H60 M50 17V49 M40 29H60 M40 35H60 M28 59H72"/></svg><svg viewBox="0 0 100 64"><rect x="20" y="40" width="60" height="19" rx="2"/><rect x="39" y="5" width="22" height="34" rx="3"/><path d="M50 13V46 M33 46H67 M72 16L57 38"/><rect x="70" y="8" width="13" height="12"/></svg><svg viewBox="0 0 100 64"><rect x="13" y="5" width="74" height="54" rx="3"/><path d="M23 49H77 M29 18L50 43 73 18 M50 43V49 M27 39A25 25 0 0 1 73 39"/><circle cx="50" cy="43" r="3"/></svg></div>
+    <header class="lab-header"><span class="lab-logo">⬡</span><div><b>TAMURA LAB</b><small>MATERIALS SCIENCE / ELEMENT ANALYZER</small></div><span class="online">● ONLINE</span></header>
+    <section id="startScreen" class="screen active start-screen">
+      <div class="brand-mark">EXPERIMENT 01 / PERSONALITY ANALYSIS</div>
+      <div class="specimen" aria-hidden="true"><svg viewBox="0 0 320 170"><g stroke="#a1aeb5" stroke-width=".8" fill="none"><path d="M160.0 63.0L180.9 78.2"/><path d="M160.0 63.0L172.9 102.8"/><path d="M160.0 63.0L147.1 102.8"/><path d="M160.0 63.0L139.1 78.2"/><path d="M160.0 63.0L160.0 37.0"/><path d="M160.0 63.0L188.2 46.2"/><path d="M160.0 63.0L205.7 70.2"/><path d="M160.0 63.0L114.3 70.2"/><path d="M160.0 63.0L131.8 46.2"/><path d="M180.9 78.2L172.9 102.8"/><path d="M180.9 78.2L147.1 102.8"/><path d="M180.9 78.2L139.1 78.2"/><path d="M180.9 78.2L160.0 37.0"/><path d="M180.9 78.2L188.2 46.2"/><path d="M180.9 78.2L205.7 70.2"/><path d="M180.9 78.2L205.7 99.8"/><path d="M180.9 78.2L188.2 123.8"/><path d="M172.9 102.8L147.1 102.8"/><path d="M172.9 102.8L139.1 78.2"/><path d="M172.9 102.8L205.7 70.2"/><path d="M172.9 102.8L205.7 99.8"/><path d="M172.9 102.8L188.2 123.8"/><path d="M172.9 102.8L160.0 133.0"/><path d="M172.9 102.8L131.8 123.8"/><path d="M147.1 102.8L139.1 78.2"/><path d="M147.1 102.8L188.2 123.8"/><path d="M147.1 102.8L160.0 133.0"/><path d="M147.1 102.8L131.8 123.8"/><path d="M147.1 102.8L114.3 99.8"/><path d="M147.1 102.8L114.3 70.2"/><path d="M139.1 78.2L160.0 37.0"/><path d="M139.1 78.2L131.8 123.8"/><path d="M139.1 78.2L114.3 99.8"/><path d="M139.1 78.2L114.3 70.2"/><path d="M139.1 78.2L131.8 46.2"/><path d="M160.0 37.0L188.2 46.2"/><path d="M160.0 37.0L131.8 46.2"/><path d="M160.0 37.0L183.5 12.7"/><path d="M160.0 37.0L136.5 12.7"/><path d="M188.2 46.2L205.7 70.2"/><path d="M188.2 46.2L183.5 12.7"/><path d="M188.2 46.2L221.5 40.3"/><path d="M205.7 70.2L205.7 99.8"/><path d="M205.7 70.2L221.5 40.3"/><path d="M205.7 70.2L236.0 85.0"/><path d="M205.7 99.8L188.2 123.8"/><path d="M205.7 99.8L236.0 85.0"/><path d="M205.7 99.8L221.5 129.7"/><path d="M188.2 123.8L160.0 133.0"/><path d="M188.2 123.8L221.5 129.7"/><path d="M188.2 123.8L183.5 157.3"/><path d="M160.0 133.0L131.8 123.8"/><path d="M160.0 133.0L183.5 157.3"/><path d="M160.0 133.0L136.5 157.3"/><path d="M131.8 123.8L114.3 99.8"/><path d="M131.8 123.8L136.5 157.3"/><path d="M131.8 123.8L98.5 129.7"/><path d="M114.3 99.8L114.3 70.2"/><path d="M114.3 99.8L98.5 129.7"/><path d="M114.3 99.8L84.0 85.0"/><path d="M114.3 70.2L131.8 46.2"/><path d="M114.3 70.2L84.0 85.0"/><path d="M114.3 70.2L98.5 40.3"/><path d="M131.8 46.2L98.5 40.3"/><path d="M131.8 46.2L136.5 12.7"/><path d="M183.5 12.7L221.5 40.3"/><path d="M183.5 12.7L136.5 12.7"/><path d="M221.5 40.3L236.0 85.0"/><path d="M236.0 85.0L221.5 129.7"/><path d="M221.5 129.7L183.5 157.3"/><path d="M183.5 157.3L136.5 157.3"/><path d="M136.5 157.3L98.5 129.7"/><path d="M98.5 129.7L84.0 85.0"/><path d="M84.0 85.0L98.5 40.3"/><path d="M98.5 40.3L136.5 12.7"/></g><g fill="#526c7b"><circle cx="160.0" cy="63.0" r="3"/><circle cx="180.9" cy="78.2" r="3"/><circle cx="172.9" cy="102.8" r="3"/><circle cx="147.1" cy="102.8" r="3"/><circle cx="139.1" cy="78.2" r="3"/><circle cx="160.0" cy="37.0" r="3"/><circle cx="188.2" cy="46.2" r="3"/><circle cx="205.7" cy="70.2" r="3"/><circle cx="205.7" cy="99.8" r="3"/><circle cx="188.2" cy="123.8" r="3"/><circle cx="160.0" cy="133.0" r="3"/><circle cx="131.8" cy="123.8" r="3"/><circle cx="114.3" cy="99.8" r="3"/><circle cx="114.3" cy="70.2" r="3"/><circle cx="131.8" cy="46.2" r="3"/><circle cx="183.5" cy="12.7" r="3"/><circle cx="221.5" cy="40.3" r="3"/><circle cx="236.0" cy="85.0" r="3"/><circle cx="221.5" cy="129.7" r="3"/><circle cx="183.5" cy="157.3" r="3"/><circle cx="136.5" cy="157.3" r="3"/><circle cx="98.5" cy="129.7" r="3"/><circle cx="84.0" cy="85.0" r="3"/><circle cx="98.5" cy="40.3" r="3"/><circle cx="136.5" cy="12.7" r="3"/></g><g fill="#52616b" font-size="9" font-family="monospace"><text x="8" y="14">HM / FIVEFOLD MOTIF</text><text x="215" y="160">SCHEMATIC</text></g></svg><div class="specimen-caption"><span>HYPERMATERIALS</span><span>準結晶・近似結晶</span></div></div>
+      <h1>金属元素<br />タイプ診断</h1>
+      <p class="lead">あなたの性格を材料科学のパラメータで解析し、<br class="desktop" />最も近い元素を見つけます。</p>
+      <div class="analysis-tags" aria-label="解析項目">
+        <span>結晶構造</span><span>磁性</span><span>合金形成</span><span>相変態</span><span>融点</span><span>機械特性</span>
+      </div>
+      <div class="lab-guides"><figure><img src="images/haipyon.webp" alt="ハイぴょん"><figcaption>ハイぴょん</figcaption></figure><div class="guide-message"><b>さあ、材料解析を始めよう！</b><p>6種類の測定から、あなたに近い元素を探します。</p></div><figure><img src="images/doctor.webp" alt="マテリアル博士"><figcaption>マテリアル博士</figcaption></figure></div><button id="startBtn" class="primary-btn">測定を開始する　→</button>
+      <p class="micro">10問・各3択 / 約2分</p>
+    </section>
+
+    <section id="quizScreen" class="screen quiz-screen" aria-live="polite">
+      <div class="topbar">
+        <button id="backBtn" class="icon-btn" aria-label="前の質問へ">←</button>
+        <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+        <div id="questionCount" class="question-count">1 / 10</div>
+      </div>
+
+      <div class="section-meta"><div class="instrument-label">MEASUREMENT MODULE / 測定項目</div>
+        <div id="equipmentName" class="equipment-name"></div><div id="sectionName" class="section-name"></div>
+        <div id="sectionSubtitle" class="section-subtitle"></div>
+      </div>
+
+      <article class="question-card">
+        <div id="questionNumber" class="question-number">Q1</div>
+        <h2 id="questionText"></h2>
+        <div id="choices" class="choices"></div>
+      </article>
+    </section>
+
+    <section id="analysisScreen" class="screen analysis-screen" aria-live="polite">
+      <img class="analysis-doctor" src="images/doctor.webp" alt="" /><div class="scanner">
+        <div class="scanner-ring ring1"></div>
+        <div class="scanner-ring ring2"></div>
+        <div class="scanner-core">⬡</div>
+      </div>
+      <div class="instrument-label">PROCESSING / DATA ACQUISITION</div><h2>材料特性を解析中...</h2>
+      <p id="analysisLabel">結晶構造を解析しています</p>
+      <div class="analysis-line"><span id="analysisProgress"></span></div>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen">
+      <div id="rareBadge" class="rare-badge hidden">RARE EARTH DETECTED</div>
+      <div class="result-head">
+        <span>ANALYSIS COMPLETE</span>
+        <strong id="resultElement">Fe</strong>
+      </div>
+
+      <div class="result-summary"><h2 id="resultTitle"></h2><p id="resultHint"></p><div id="elementTabs" class="element-tabs" role="group" aria-label="結果画像の選択"></div></div>
+      <div class="result-guide"><img src="images/doctor.webp" alt="マテリアル博士"><p id="doctorComment"></p></div>
+      <img id="resultImage" class="result-image" src="" alt="診断結果" />
+
+      <div id="rarePlaceholder" class="rare-placeholder hidden">
+        <div class="rare-kicker">希土類領域を追加解析しました</div>
+        <div id="rareSymbol" class="rare-symbol">Tb</div>
+        <div id="rareName" class="rare-name">Terbium</div>
+        <p>希土類元素タイプが検出されました。</p>
+      </div>
+
+      <div class="result-info">
+        <div><span>判定区分</span><strong id="resultClass"></strong></div>
+        <div><span>一致度</span><strong id="resultScore"></strong></div>
+      </div>
+      <div class="ranking-panel"><h2>一致度ランキング TOP 3</h2><p id="rankingNote"></p><div id="rankingRows"></div></div>
+      <button id="restartBtn" class="primary-btn">もう一度診断する</button>
+    </section>
+  <footer class="lab-footer">TAMURA LAB / OPEN CAMPUS <span>※ 材料特性をモチーフにした娯楽用診断です。</span></footer></main>
+
+  <script src="script.js"></script>
+</body>
+</html>
