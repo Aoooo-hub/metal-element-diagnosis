@@ -104,3 +104,5 @@ html,body{background:#090a0c}body{background:radial-gradient(ellipse at 50% 0,#2
 
 /* Transparent mascot artwork */
 .lab-guides img,.analysis-doctor,.result-guide img{background:transparent;border:0;border-radius:0;padding:0;mix-blend-mode:normal;box-shadow:none;filter:drop-shadow(0 1px 2px #ffffff35)}
+
+.start-screen .banner-title{width:100%;max-width:100%;margin:0;line-height:0;letter-spacing:0}.banner-title img{display:block;width:100%;height:auto;object-fit:contain;mix-blend-mode:lighten;}
