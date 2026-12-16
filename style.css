@@ -126,3 +126,20 @@ html,body{background:#090a0c}body{background:radial-gradient(ellipse at 50% 0,#2
  .choice-btn{grid-template-columns:31px minmax(0,1fr);padding:13px 10px;gap:9px}
  .question-card{padding-inline:14px}
 }
+
+/* Title-first layout */
+.start-screen .banner-title{margin:0 auto 12px;width:100%;max-width:100%;}
+.start-screen .brand-mark{margin-bottom:6px;}
+.start-screen .specimen{max-width:340px;margin:24px auto 0;padding:8px 12px 0;background:transparent;border-color:var(--line);opacity:.78;}
+.start-screen .specimen svg{height:96px;}
+.start-screen .specimen-caption{padding:6px 0;font-size:9px;}
+@media(max-width:600px){.start-screen .banner-title{margin-bottom:8px;}.start-screen .specimen{max-width:260px;margin-top:18px;}.start-screen .specimen svg{height:76px;}}
+
+/* Ambient hologram, decorative only */
+.start-screen{position:relative;isolation:isolate;overflow:hidden;}
+.start-screen > :not(.hologram){position:relative;z-index:1;}
+.start-screen .hologram{position:absolute;z-index:0;pointer-events:none;right:-8%;top:18%;width:clamp(270px,62%,650px);aspect-ratio:1;display:grid;place-items:center;opacity:.17;perspective:1000px;}
+.hologram svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 7px #72d9f0);animation:holo-turn 34s linear infinite;transform-origin:center;}
+@keyframes holo-turn{0%{transform:rotate(-12deg) rotateY(0deg) translateY(0)}50%{transform:rotate(168deg) rotateY(32deg) translateY(-12px)}100%{transform:rotate(348deg) rotateY(0deg) translateY(0)}}
+@media(max-width:600px){.start-screen .hologram{right:-23%;top:20%;width:95%;opacity:.13;}}
+@media(prefers-reduced-motion:reduce){.hologram svg{animation:none;}}
