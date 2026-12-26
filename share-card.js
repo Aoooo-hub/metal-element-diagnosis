@@ -17,7 +17,17 @@
   const save = document.getElementById("imageSaveBtn");
   const status = document.getElementById("imageShareStatus");
   const openLink = document.getElementById("imageOpenLink");
+  const lineGuide = document.getElementById("lineSaveGuide");
+  const inLine = /(?:^|[\s;])LINE(?:[\s/;]|$)/i.test(navigator.userAgent || "");
   const ctx = canvas.getContext("2d");
+  if (inLine) {
+    share.textContent="画像の保存方法を見る";
+    save.hidden=true;
+    openLink.hidden=true;
+    lineGuide.hidden=false;
+    const textShare=document.getElementById("shareBtn");
+    if(textShare)textShare.hidden=true;
+  }
   let seq = 0, blob = null, objectURL = null, filename = "";
   const fontFamily = '"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif';
   const imgCache = new Map();
@@ -173,8 +183,8 @@
       preview.src=objectURL;preview.alt=`${winners.map(e=>names[e]).join("・")}、一致度${score*10}%の共有用診断カード`;
       preview.hidden=false;box.classList.add("ready");
       share.disabled=save.disabled=false;
-      openLink.href=objectURL;openLink.hidden=false;
-      status.textContent="共有画像が完成しました。共有・保存できます。";
+      openLink.href=objectURL;openLink.hidden=inLine;
+      status.textContent=inLine?"上の画像を長押しして保存してください。":"共有画像が完成しました。共有・保存できます。";
     } catch (e) {
       if(token!==seq)return;
       pending.textContent="共有画像を作成できませんでした。";
@@ -183,7 +193,13 @@
     }
   }
   window.prepareShareCard=render;
+  function showLineSaveGuide() {
+    status.textContent="画像を長押ししてください。保存メニューが出ない場合は上の案内をご覧ください。";
+    lineGuide.hidden=false;
+    lineGuide.scrollIntoView({behavior:"auto",block:"start"});
+  }
   function downloadImage(message) {
+    if(inLine){showLineSaveGuide();return;}
     if(!blob||!objectURL){status.textContent="共有画像がまだ準備できていません。";return;}
     try{
       const a=document.createElement("a");a.href=objectURL;a.download=filename;
@@ -196,6 +212,7 @@
   save.addEventListener("click",()=>downloadImage("画像の保存を開始しました。保存できない場合は「画像だけを開く」から長押し・右クリックで保存してください。"));
   share.addEventListener("click",async()=>{
     if(!blob){status.textContent="共有画像がまだ準備できていません。";return;}
+    if(inLine){showLineSaveGuide();return;}
     let file;
     let canShareImage=false;
     try {

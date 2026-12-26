@@ -179,3 +179,8 @@ html,body{background:#090a0c}body{background:radial-gradient(ellipse at 50% 0,#2
 #imageShareStatus{margin:8px 0 12px;padding:10px 12px;border-left:3px solid #a7dbe9;background:#172229;color:#e1edf1;border-radius:6px;overflow-wrap:anywhere}
 .image-open-link{display:block;color:#b5dce8;font-size:.85rem;text-align:center;margin:12px 0;text-decoration:underline}
 .image-open-link[hidden]{display:none}
+
+/* Ver.14: LINE in-app browser save guidance */
+.share-card-panel [hidden]{display:none!important}
+.line-save-guide{margin:12px 0;padding:12px 14px;border:1px solid #53616d;border-radius:10px;background:#172229;color:#e1edf1;line-height:1.7}
+.share-preview #shareCardImage{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto}

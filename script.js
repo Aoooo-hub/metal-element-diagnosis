@@ -330,7 +330,7 @@ async function copyResult(){
 document.getElementById("copyBtn").addEventListener("click",copyResult);
 document.getElementById("shareBtn").addEventListener("click",async()=>{
  const status=document.getElementById("shareStatus");
- if(typeof navigator.share!=="function"){await copyResult();return;}
+ if(/(?:^|[\s;])LINE(?:[\s/;]|$)/i.test(navigator.userAgent || "") || typeof navigator.share!=="function"){await copyResult();return;}
  status.textContent="共有メニューを開いています。";
  try{await navigator.share({title:"金属元素タイプ診断",text:shareText});status.textContent="共有操作が完了しました。";}
  catch(e){if(e.name==="AbortError") status.textContent="共有がキャンセルされたか、共有先を開けませんでした。「結果をコピー」から共有できます。";else await copyResult();}
