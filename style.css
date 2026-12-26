@@ -150,3 +150,32 @@ html,body{background:#090a0c}body{background:radial-gradient(ellipse at 50% 0,#2
 @keyframes metal-logo-in {from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 @media(max-width:600px){.start-screen > .banner-title{margin-bottom:8px}.banner-title img{width:112%;margin-left:-6%;filter:contrast(1.1) brightness(1.1)}}
 @media(prefers-reduced-motion:reduce){.banner-title img{animation:none}}
+
+/* Ver.12 — shareable specimen card */
+.share-card-panel .share-preview {
+  width: min(100%, 440px);
+  margin: 18px auto;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #53616d;
+  border-radius: 14px;
+  background: #080c10;
+  aspect-ratio: 4 / 5;
+}
+.share-preview canvas {display:block;width:100%;height:auto;visibility:hidden}
+.share-preview.ready canvas {visibility:visible}
+.share-preview #shareCardPending {position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:12px}
+.share-preview.ready #shareCardPending {display:none}
+.share-card-panel button:disabled {opacity:.45;cursor:wait}
+.share-card-panel .share-text-actions {display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.share-card-panel .share-text-actions button {flex:1 1 140px;margin:0}
+@media(max-width:480px){.share-card-panel .share-preview{width:100%}}
+
+.share-preview canvas[hidden]{display:none}
+.share-preview img{display:block;width:100%;height:auto}
+.share-preview img[hidden]{display:none}
+
+/* Ver.13: share action feedback and open-image fallback */
+#imageShareStatus{margin:8px 0 12px;padding:10px 12px;border-left:3px solid #a7dbe9;background:#172229;color:#e1edf1;border-radius:6px;overflow-wrap:anywhere}
+.image-open-link{display:block;color:#b5dce8;font-size:.85rem;text-align:center;margin:12px 0;text-decoration:underline}
+.image-open-link[hidden]{display:none}

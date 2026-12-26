@@ -245,8 +245,15 @@ function showResult(result) {
   const winners = group.winners;
   const multi = winners.length > 1;
   showScreen(resultScreen);
+  resultScreen.classList.toggle("rare-mode", result.isRare);
+  const reveal = document.getElementById("rareReveal");
+  reveal.classList.toggle("hidden", !result.isRare);
+  reveal.classList.remove("celebrate");
+  if(result.isRare) { void reveal.offsetWidth; reveal.classList.add("celebrate"); }
+  shareText = `金属元素タイプ診断：${winners.join("–")}（${winners.map(e=>japaneseNames[e]).join("・")}）\n一致度 ${group.max*10}%${result.isRare ? " / 希土類元素発見！" : ""}\n${location.protocol.startsWith("http") ? location.href.split(/[?#]/)[0] : ""}`;
+  document.getElementById("shareStatus").textContent = "";
   document.getElementById("resultElement").textContent = winners.join("–");
-  document.getElementById("resultTitle").textContent = `あなたは${winners.map(e=>japaneseNames[e]).join("・")}型！`;
+  document.getElementById("resultTitle").textContent = `あなたは${winners.map(e=>japaneseNames[e]).join("・")}！`;
   document.getElementById("resultClass").textContent = (result.isRare ? "希土類・" : "") + (multi ? "複合元素型" : "単一元素型");
   document.getElementById("resultScore").textContent = `${group.max*10}%（${group.max}/10）`;
   document.getElementById("resultHint").textContent = multi ? "最高一致度の元素が複数検出されました。元素を選択して詳細を確認できます。" : "最も近い元素が検出されました。";
@@ -255,6 +262,8 @@ function showResult(result) {
   const tabs = document.getElementById("elementTabs");
   tabs.replaceChildren();
   function select(element) {
+    document.getElementById("scienceTitle").textContent = `${element} / ${japaneseNames[element]}の科学`;
+    document.getElementById("scienceFact").textContent = scienceFacts[element];
     for(const btn of tabs.children) btn.setAttribute("aria-pressed", String(btn.dataset.element === element));
     const image = document.getElementById("resultImage");
     const rare = document.getElementById("rarePlaceholder");
@@ -271,6 +280,8 @@ function showResult(result) {
     btn.addEventListener("click",()=>select(element)); tabs.appendChild(btn);
   }
   select(winners[0]);
+  if(typeof window.prepareShareCard==="function") window.prepareShareCard({ winners, score: group.max, isRare: result.isRare, names: japaneseNames });
+  else {document.getElementById("shareCardPending").textContent="画像生成プログラムが読み込まれていません。";document.getElementById("imageShareStatus").textContent="share-card.js をアップロードしてページを再読み込みしてください。テキスト共有は利用できます。";}
   const sorted = [...group.scored].sort((a,b)=>b.score-a.score);
   const cutoff = sorted[Math.min(2,sorted.length-1)].score;
   const rows = document.getElementById("rankingRows"); rows.replaceChildren();
@@ -301,4 +312,26 @@ document.getElementById("restartBtn").addEventListener("click", () => {
   current = 0;
   answers = Array(10).fill(null);
   showScreen(startScreen);
+});
+
+let shareText = "";
+const scienceFacts = {Fe:"室温では体心立方構造をとり、強磁性を示します。鋼の主要元素です。",Al:"面心立方構造をとる軽量金属。表面の酸化皮膜が耐食性に寄与します。",Cu:"面心立方構造をとり、電気伝導性に優れるため配線に使われます。",Ti:"室温では六方最密構造。軽さと強度、耐食性を生かした用途があります。",Ni:"室温で強磁性を示し、耐熱合金などにも利用されます。",Cr:"体心立方構造をとり、ステンレス鋼の耐食性に寄与します。",Mn:"複雑な結晶構造や磁気秩序を示す元素で、鋼や磁性材料の研究に重要です。",In:"融点が約157℃と低く、柔らかい金属です。透明導電膜の原料にもなります。",Ag:"電気伝導性が非常に高い金属で、電子材料にも使われます。",Au:"面心立方構造で展延性が高く、化学的に安定な金属です。",W:"融点が約3422℃と高い金属で、高温材料に使われます。",Si:"ダイヤモンド型構造をとる半導体元素で、金属ではなく半金属に分類されます。",Zn:"六方最密構造をとり、鋼の防食めっきに利用されます。",Co:"室温で強磁性を示し、磁石や耐熱合金に利用されます。",Ga:"融点が約30℃と低く、化合物半導体の原料として重要です。",Pt:"化学的に安定な貴金属で、触媒にも使われます。",Nd:"Nd–Fe–B系永久磁石の主要な希土類元素です。",Sm:"Sm–Co系永久磁石に用いられ、耐熱性が求められる用途にも重要です。",Eu:"ユウロピウムイオンは蛍光体の発光中心として利用されます。",Gd:"大きな4f磁気モーメントを持ち、磁気冷凍材料の研究にも用いられます。",Tb:"磁歪材料や緑色蛍光体などに利用される希土類元素です。",Dy:"永久磁石の高温での保磁力向上に利用されることがあります。",Ho:"大きな磁気モーメントを持ち、磁性材料やレーザー材料の研究に関わります。",Yb:"価数や電子状態が興味深い希土類元素で、光学材料にも利用されます。"};
+async function copyResult(){
+ const status=document.getElementById("shareStatus");
+ status.textContent="結果をコピーしています…";
+ try{
+  await navigator.clipboard.writeText(shareText);
+  status.textContent="コピーしました。";
+ }catch(e){
+  status.textContent="以下の文章を選択してコピーしてください。";
+  const t=document.createElement("textarea");t.value=shareText;t.readOnly=true;status.appendChild(t);t.focus();t.select();
+ }
+}
+document.getElementById("copyBtn").addEventListener("click",copyResult);
+document.getElementById("shareBtn").addEventListener("click",async()=>{
+ const status=document.getElementById("shareStatus");
+ if(typeof navigator.share!=="function"){await copyResult();return;}
+ status.textContent="共有メニューを開いています。";
+ try{await navigator.share({title:"金属元素タイプ診断",text:shareText});status.textContent="共有操作が完了しました。";}
+ catch(e){if(e.name==="AbortError") status.textContent="共有がキャンセルされたか、共有先を開けませんでした。「結果をコピー」から共有できます。";else await copyResult();}
 });
