@@ -120,7 +120,7 @@
     preview.hidden=true;preview.removeAttribute("src");box.classList.remove("ready");
     pending.textContent="共有画像を生成中…";status.textContent="共有画像を生成中です…";share.disabled=save.disabled=true;
     openLink.hidden=true;openLink.removeAttribute("href");
-    const {winners,score,isRare,names}=model;
+    const {winners,score,isRare,names,rarity,tagline}=model;
     try {
       const [logo,qr,...photos]=await Promise.all([
         loadImage("images/title-banner.webp"),loadImage("images/share-qr.png"),
@@ -150,7 +150,7 @@
         text(e,70,567,190,"#f4f7fb",750);
         text(names[e],76,627,48,"#f4f7fb",720,"left",310);
         text(data[e][1],77,666,27,"#a9b8c4",500,"left",300);
-        text("あなたは"+names[e]+"！",540,924,51,"#f9fafb",780,"center",940);
+        if(isRare&&tagline){text("あなたは"+names[e]+"！",540,882,45,"#f9fafb",780,"center",940);text(tagline,540,937,36,accent,700,"center",940);}else text("あなたは"+names[e]+"！",540,924,51,"#f9fafb",780,"center",940);
       } else {
         text("複数の元素が検出されました",540,372,34,"#f7fafc",700,"center");
         const cols=n<=4?2:n<=9?3:4, rows=Math.ceil(n/cols);
@@ -168,7 +168,7 @@
       line(521,997,521,1100,"#46525b",1);
       text("診断タイプ",555,1011,26,accent,650);
       text((isRare?"希土類・":"")+(n>1?"複合元素":"単一元素"),555,1061,38,"#f4f7fa",750,"left",440);
-      text(n>1?`${n}元素が同率`:isRare?"希土類8元素内":"基本16元素内",555,1094,23,"#a9b8c4",500);
+      text(n>1?`${n}元素が同率`:isRare&&rarity?"全回答パターン中 "+rarity:isRare?"希土類8元素内":"基本16元素内",555,1094,23,"#a9b8c4",500);
       line(70,1121,1010,1121,"#46525b",1);
       text("TAMURA LAB",76,1194,48,"#f2f5f7",800);
       text("あなたも材料解析を体験しよう",78,1238,26,"#a7b7c2",550);

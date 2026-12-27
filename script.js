@@ -110,7 +110,7 @@ const rareNames = {
 
 const normalOrder = Object.keys(normalProfiles);
 const rareOrder = Object.keys(rareProfiles);
-const resultImages = Object.fromEntries(normalOrder.map(e => [e, `images/${e}.jpeg`]));
+const resultImages = Object.fromEntries([...normalOrder.map(e => [e, `images/${e}.jpeg`]), ...rareOrder.map(e => [e, `images/${e}.webp`])]);
 
 function expandCell(cell) {
   const out = [];
@@ -142,14 +142,84 @@ function similarity(answer, pattern) {
   return score;
 }
 
-function rankGroup(answer, order, patterns) {
-  const scored = order.map(element => ({
+// Ver.15: hard eligibility conditions and exclusive rare-earth classification.
+const normalRequired={W:{9:"A",10:"A"},Ga:{9:"C"},In:{9:"C"},Ti:{10:"A"},Fe:{3:"A"},Ni:{3:"A"},Co:{3:"A"}};
+const rareRequired={Nd:{3:"A",4:"C",6:"C"},Sm:{3:"A",4:"B",6:"C"},Eu:{5:"A",6:"C"},Gd:{3:"A",4:"A",6:"C"},Tb:{4:"A",7:"A",10:"A"},Dy:{4:"A",7:"C",10:"A"},Ho:{5:"C",6:"A"},Yb:{3:"C",4:"C"}};
+const rareCount={Nd:103,Sm:92,Eu:23,Gd:90,Tb:44,Dy:65,Ho:38,Yb:120};
+const rareDetails={
+  "Nd": {
+    "number": 60,
+    "tag": "独自の世界を育む思索家",
+    "material": "Nd–Fe–B系永久磁石の主要元素。純金属は空気中で酸化しやすく、室温では二重六方最密構造（DHCP）をとります。",
+    "personality": "周囲の環境から影響を受けやすく、経験を深く受け止める傾向があります。一人の時間を大切にし、自分なりの考えや価値観を育てるタイプです。",
+    "source": "https://periodic-table.rsc.org/element/60/neodymium/"
+  },
+  "Sm": {
+    "number": 62,
+    "tag": "マイペースで好奇心溢れる研究家",
+    "material": "Sm–Co系永久磁石の主要元素。高温でも磁気特性を維持しやすい磁石に利用され、室温の純金属はSm型構造をとります。",
+    "personality": "周囲の影響を受けやすくても、無理に周囲に合わせず、徐々に気持ちを整理する傾向があります。自分のペースで好きなことを突き詰めるタイプです。",
+    "source": "https://periodic-table.rsc.org/element/62/Samarium"
+  },
+  "Eu": {
+    "number": 63,
+    "tag": "自分色に輝くアーティスト",
+    "material": "蛍光体の発光中心として活躍。Eu³⁺は赤色発光を示し、表示材料に利用されます。",
+    "personality": "初対面でも楽しく交流できる一方、一人の時間も好む傾向があります。自分自身の個性を大切にするタイプです。",
+    "source": "https://periodic-table.rsc.org/element/63/europium"
+  },
+  "Gd": {
+    "number": 64,
+    "tag": "偏見や常識に囚われない自由人",
+    "material": "Gd³⁺は4f⁷の半充填状態で全軌道角運動量L=0。単イオン磁気異方性が小さく、等方的な磁気モーメントを扱う研究に適しています。純金属は約293 Kで強磁性・常磁性の転移を示します。",
+    "personality": "周囲からの影響を受けやすい一方、特定の考え方や価値観に固執しない傾向があります。さまざまな考え方を柔軟に受け入れるタイプです。",
+    "source": "https://www.helmholtz-berlin.de/media/media/angebote/bibliothek/Examensarbeiten-Master/hzb-b-36-diss-toth.pdf#page=23"
+  },
+  "Tb": {
+    "number": 65,
+    "tag": "未知に挑み続ける冒険家",
+    "material": "Tb–Dy–Fe系合金は大きな磁歪を示し、磁場による寸法変化を利用する機能材料に使われます。純金属Tbは室温で常磁性、低温で磁気秩序を示します。",
+    "personality": "環境への適応が早く、嫌なことを引きずりにくい一方、決めた目標を簡単には諦めない傾向があります。変化を受け入れながら挑戦を続けるタイプです。",
+    "source": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/4f42e50c-cd80-4c32-b23e-fbd5ee31d19a/content#page=39"
+  },
+  "Dy": {
+    "number": 66,
+    "tag": "揺るがない軸をもつ鉄壁の信念家",
+    "material": "Nd系永久磁石に添加することで、高温での減磁に対する抵抗を高めるために利用されます。",
+    "personality": "環境に慣れるまでに時間を要する一方、気持ちの切り替えは早い傾向があります。一度決めた目標には粘り強く取り組むタイプです。",
+    "source": "https://periodic-table.rsc.org/element/66/dysprosium"
+  },
+  "Ho": {
+    "number": 67,
+    "tag": "暗躍する有能なエージェント",
+    "material": "非常に大きな磁気モーメントを持つ希土類元素。Ho³⁺の自由イオンの理論有効磁気モーメントは約10.6 μBで、純金属は室温で常磁性です。",
+    "personality": "初対面での会話には慎重でも、共通の目的があれば相手を選ばず協力する傾向があります。言葉よりも行動を通じて信頼関係を築くタイプです。",
+    "source": "https://periodic-table.rsc.org/element/67/Holmium"
+  },
+  "Yb": {
+    "number": 70,
+    "tag": "思慮深き革命家",
+    "material": "特殊な電子状態を持ち、2価と3価で磁性が異なります。常圧の純金属はFCC構造で、局在4f磁気モーメントを持ちません。Au–Al–Yb系準結晶では量子臨界現象が報告されています。",
+    "personality": "周囲の意見に左右されにくく、自身の考えを大切にする傾向があります。経験したことを深く受け止め、新たな可能性を見出すタイプです。",
+    "source": "https://arxiv.org/abs/1210.3160"
+  }
+};
+function rankGroup(answer, order, patterns, required={}) {
+  const scored = order.filter(element => Object.entries(required[element] || {}).every(([q,v])=>answer[Number(q)-1]===v)).map(element => ({
     element,
     score: Math.max(...patterns[element].map(p => similarity(answer, p)))
   }));
-  const max = Math.max(...scored.map(x => x.score));
+  const max = Math.max(-1,...scored.map(x => x.score));
   return { max, winners: scored.filter(x => x.score === max).map(x => x.element), scored };
 }
+function classifyAnswer(answer) {
+  const normal=rankGroup(answer,normalOrder,normalPatterns,normalRequired);
+  const rare=rankGroup(answer,rareOrder,rarePatterns,rareRequired);
+  const isRare=normal.max<=5 && rare.max>=5 && rare.winners.length===1;
+  const group=isRare?rare:normal;
+  return {answer,normal,rare,isRare,element:group.winners[0],score:group.max};
+}
+function rarityText(element){return (rareCount[element]/59049*100).toFixed(3)+"%";}
 
 let current = 0;
 let answers = Array(10).fill(null);
@@ -206,12 +276,8 @@ function selectAnswer(key) {
 
 function beginAnalysis() {
   const answer = answers.join("");
-  const normal = rankGroup(answer, normalOrder, normalPatterns);
-  const rare = rankGroup(answer, rareOrder, rarePatterns);
-  const isRare = normal.max <= 5;
-  const chosenGroup = isRare ? rare : normal;
-  const element = chosenGroup.winners[0];
-  const result = { answer, normal, rare, isRare, element, score: chosenGroup.max };
+  const result=classifyAnswer(answer);
+  const {isRare}=result;
 
   showScreen(analysisScreen);
   const labels = [
@@ -250,7 +316,8 @@ function showResult(result) {
   reveal.classList.toggle("hidden", !result.isRare);
   reveal.classList.remove("celebrate");
   if(result.isRare) { void reveal.offsetWidth; reveal.classList.add("celebrate"); }
-  shareText = `金属元素タイプ診断：${winners.join("–")}（${winners.map(e=>japaneseNames[e]).join("・")}）\n一致度 ${group.max*10}%${result.isRare ? " / 希土類元素発見！" : ""}\n${location.protocol.startsWith("http") ? location.href.split(/[?#]/)[0] : ""}`;
+  const detail=result.isRare?rareDetails[winners[0]]:null;
+  shareText = `金属元素タイプ診断：${winners.join("–")}（${winners.map(e=>japaneseNames[e]).join("・")}）\n一致度 ${group.max*10}%${result.isRare ? " / 希土類元素発見！\n"+detail.tag+"\n全回答パターン中の出現率 "+rarityText(winners[0]) : ""}\n${location.protocol.startsWith("http") ? location.href.split(/[?#]/)[0] : ""}`;
   document.getElementById("shareStatus").textContent = "";
   document.getElementById("resultElement").textContent = winners.join("–");
   document.getElementById("resultTitle").textContent = `あなたは${winners.map(e=>japaneseNames[e]).join("・")}！`;
@@ -259,20 +326,31 @@ function showResult(result) {
   document.getElementById("resultHint").textContent = multi ? "最高一致度の元素が複数検出されました。元素を選択して詳細を確認できます。" : "最も近い元素が検出されました。";
   document.getElementById("doctorComment").textContent = multi ? "どうやら君は複数の元素の特性を兼ね備えているようじゃ！" : result.isRare ? "希土類領域まで解析した結果、この元素が見つかったぞ！" : "解析完了じゃ！ 君に近い元素の特徴を見てみよう。";
   document.getElementById("rareBadge").classList.toggle("hidden", !result.isRare);
+  const rareDetail=document.getElementById("rareDetail");
+  rareDetail.classList.toggle("hidden",!detail);
+  if(detail){
+    document.getElementById("rareTagline").textContent=detail.tag;
+    document.getElementById("rareMaterial").textContent=detail.material;
+    document.getElementById("rarePersonality").textContent=detail.personality;
+    document.getElementById("rareOccurrence").textContent=rarityText(winners[0]);
+    document.getElementById("rareOccurrenceCount").textContent=rareCount[winners[0]]+" / 59,049 通り";
+    document.getElementById("rareSource").href=detail.source;
+    document.getElementById("rareAtomic").textContent=String(detail.number);
+  }
   const tabs = document.getElementById("elementTabs");
   tabs.replaceChildren();
   function select(element) {
     document.getElementById("scienceTitle").textContent = `${element} / ${japaneseNames[element]}の科学`;
-    document.getElementById("scienceFact").textContent = scienceFacts[element];
+    document.getElementById("scienceFact").textContent = rareDetails[element]?.material || scienceFacts[element];
     for(const btn of tabs.children) btn.setAttribute("aria-pressed", String(btn.dataset.element === element));
     const image = document.getElementById("resultImage");
     const rare = document.getElementById("rarePlaceholder");
-    image.onerror = () => { image.classList.add("hidden"); rare.classList.remove("hidden"); };
+    image.onerror = () => { image.classList.add("hidden"); if(result.isRare)rare.classList.remove("hidden"); };
     document.getElementById("rareSymbol").textContent = element;
     document.getElementById("rareName").textContent = rareNames[element] || japaneseNames[element];
     image.alt = `${element}タイプの診断結果`;
     rare.classList.add("hidden"); image.classList.remove("hidden");
-    image.src = resultImages[element] || `images/${element}.jpeg`;
+    image.src = resultImages[element];
   }
   for(const element of winners) {
     const btn = document.createElement("button"); btn.type="button"; btn.dataset.element=element;
@@ -280,12 +358,12 @@ function showResult(result) {
     btn.addEventListener("click",()=>select(element)); tabs.appendChild(btn);
   }
   select(winners[0]);
-  if(typeof window.prepareShareCard==="function") window.prepareShareCard({ winners, score: group.max, isRare: result.isRare, names: japaneseNames });
+  if(typeof window.prepareShareCard==="function") window.prepareShareCard({ winners, score: group.max, isRare: result.isRare, names: japaneseNames, rarity: detail?rarityText(winners[0]):null, tagline: detail?.tag });
   else {document.getElementById("shareCardPending").textContent="画像生成プログラムが読み込まれていません。";document.getElementById("imageShareStatus").textContent="share-card.js をアップロードしてページを再読み込みしてください。テキスト共有は利用できます。";}
   const sorted = [...group.scored].sort((a,b)=>b.score-a.score);
   const cutoff = sorted[Math.min(2,sorted.length-1)].score;
   const rows = document.getElementById("rankingRows"); rows.replaceChildren();
-  document.getElementById("rankingNote").textContent = (result.isRare ? "希土類8元素内" : "基本16元素内") + "の順位（3位と同率の元素も表示）";
+  document.getElementById("rankingNote").textContent = (result.isRare ? "必須条件を満たした希土類候補" : "必須条件を満たした基本元素候補") + "の一致度（3位と同率の候補も表示）";
   for(const item of sorted.filter(x=>x.score>=cutoff)) {
     const rank=1+sorted.filter(x=>x.score>item.score).length;
     const row=document.createElement("div"); row.className="rank-row";
